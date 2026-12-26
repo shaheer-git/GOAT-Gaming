@@ -2,24 +2,10 @@ import React, { useEffect, useState } from 'react'
 import LandingPageFrame from '../../../assets/LandingPageFrame.svg'
 import GamingCafeText from '../../../assets/gamingCafe.svg'
 import TheGoatText from '../../../assets/TheGoatText.svg'
-import WallLandscape1 from '../../../assets/WallLandscape-1.webp'
-import WallLandscape2 from '../../../assets/WallLandscape-2.webp'
-import WallLandscape3 from '../../../assets/WallLandscape-3.webp'
-import WallLandscape4 from '../../../assets/WallLandscape-4.webp'
-// import WallLandscape5 from '../../../assets/WallLandscape-5.webp'
-// import WallLandscape6 from '../../../assets/WallLandscape-6.webp'
-// import WallLandscape7 from '../../../assets/WallLandscape-7.webp'
-// import WallLandscape8 from '../../../assets/WallLandscape-8.webp'
-import WallLandscape9 from '../../../assets/WallLandscape-9.webp'
-// import WallLandscape10 from '../../../assets/WallLandscape-10.webp'
-// import WallLandscape11 from '../../../assets/WallLandscape-11.webp'
-// import WallLandscape12 from '../../../assets/WallLandscape-12.webp'
-// import WallLandscape13 from '../../../assets/WallLandscape-13.webp'
-import WallLandscape14 from '../../../assets/WallLandscape-14.webp'
-import WallLandscape15 from '../../../assets/WallLandscape-15.webp'
-// import WallLandscape16 from '../../../assets/WallLandscape-16.webp'
-// import WallLandscape17 from '../../../assets/WallLandscape-17.webp'
-// import WallLandscape18 from '../../../assets/WallLandscape-18.webp'
+import {
+    WallLandscape1, WallLandscape2, WallLandscape3, WallLandscape4,
+    WallLandscape9, WallLandscape14, WallLandscape15
+} from '../../../utils/wallImages'
 import imagePreloader from '../../../utils/imagePreloader'
 import { showLoader, hideLoader } from '../../../utils/notificLoader'
 
@@ -34,28 +20,29 @@ const criticalImages = [TheGoatText, LandingPageFrame, GamingCafeText];
 
 const Hero1 = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
+    const [firstSlideReady, setFirstSlideReady] = useState(false);
     const [imagesLoaded, setImagesLoaded] = useState(false);
 
     useEffect(() => {
         // Show loading notification
         showLoader("Loading images...");
 
-        // Preload all images using the global preloader
         const preloadAllImages = async () => {
             try {
-                // Preload critical images first
-                await imagePreloader.preloadImages(criticalImages);
-                
-                // Preload all background images
-                await imagePreloader.preloadImages(images);
-                
-                setImagesLoaded(true);
+                // The loader only waits for what is visible on first paint
+                await imagePreloader.preloadImages([...criticalImages, images[0]]);
+                setFirstSlideReady(true);
                 hideLoader();
+
+                // The remaining slides load in the background; the slideshow
+                // starts once they are ready, so it never fades to a blank slide
+                await imagePreloader.preloadImages(images);
             } catch (error) {
                 console.error('Error preloading images:', error);
-                setImagesLoaded(true);
+                setFirstSlideReady(true);
                 hideLoader();
             }
+            setImagesLoaded(true);
         };
 
         preloadAllImages();
@@ -79,7 +66,7 @@ const Hero1 = () => {
                     className={`absolute inset-0 transition-opacity duration-1000 ${index === currentIndex ? "opacity-100" : "opacity-0 pointer-events-none"
                         }`}
                     style={{
-                        backgroundImage: `url(${img})`,
+                        backgroundImage: index === 0 || firstSlideReady ? `url(${img})` : undefined,
                         backgroundSize: "cover",
                         backgroundPosition: "center",
                         willChange: index === currentIndex || index === (currentIndex + 1) % images.length ? "opacity" : "auto",

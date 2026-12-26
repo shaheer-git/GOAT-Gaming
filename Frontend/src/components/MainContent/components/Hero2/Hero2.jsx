@@ -1,8 +1,8 @@
 import React from 'react'
 import WhyText from '../../../../assets/WhyText.svg'
-import MissionImg from '../../../../assets/GOAT-MIssion.png'
-import AboutUsImg from '../../../../assets/GOAT-About-us.png'
-import VisionImg from '../../../../assets/GOAT-Vision.png'
+import MissionImg from '../../../../assets/optimized/GOAT-MIssion.webp'
+import AboutUsImg from '../../../../assets/optimized/GOAT-About-us.webp'
+import VisionImg from '../../../../assets/optimized/GOAT-Vision.webp'
 import 'imagehover.css/css/imagehover.min.css';
 import './Hero2.css'
 

@@ -14,7 +14,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           // Separate vendor chunks
-          'react-vendor': ['react', 'react-dom'],
+          'react-vendor': ['react', 'react-dom', 'react-dom/client'],
           'aos-vendor': ['aos'],
           // Image heavy components can be split if needed
         },

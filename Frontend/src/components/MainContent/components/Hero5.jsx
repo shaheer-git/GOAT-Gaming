@@ -1,32 +1,18 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import GoatWallText from '../../../assets/GoatWallText.svg'
-import WallPortrait1 from '../../../assets/WallPortrait-1.webp'
-import WallPortrait2 from '../../../assets/WallPortrait-2.webp'
-import WallPortrait3 from '../../../assets/WallPortrait-3.webp'
-import WallPortrait4 from '../../../assets/WallPortrait-4.webp'
-import WallPortrait5 from '../../../assets/WallPortrait-5.webp'
+import WallPortrait1 from '../../../assets/optimized/WallPortrait-1.webp'
+import WallPortrait2 from '../../../assets/optimized/WallPortrait-2.webp'
+import WallPortrait3 from '../../../assets/optimized/WallPortrait-3.webp'
+import WallPortrait4 from '../../../assets/optimized/WallPortrait-4.webp'
+import WallPortrait5 from '../../../assets/optimized/WallPortrait-5.webp'
 import WallPortrait6 from '../../../assets/WallPortrait-6.webp'
-import WallPortrait7 from '../../../assets/WallPortrait-7.webp'
-import WallPortrait8 from '../../../assets/WallPortrait-8.webp'
-import WallPortrait9 from '../../../assets/WallPortrait-9.webp'
-import WallLandscape1 from '../../../assets/WallLandscape-1.webp'
-import WallLandscape2 from '../../../assets/WallLandscape-2.webp'
-import WallLandscape3 from '../../../assets/WallLandscape-3.webp'
-// import WallLandscape4 from '../../../assets/WallLandscape-4.webp'
-// import WallLandscape5 from '../../../assets/WallLandscape-5.webp'
-// import WallLandscape6 from '../../../assets/WallLandscape-6.webp'
-// import WallLandscape7 from '../../../assets/WallLandscape-7.webp'
-// import WallLandscape8 from '../../../assets/WallLandscape-8.webp'
-import WallLandscape9 from '../../../assets/WallLandscape-9.webp'
-// import WallLandscape10 from '../../../assets/WallLandscape-10.webp'
-// import WallLandscape11 from '../../../assets/WallLandscape-11.webp'
-// import WallLandscape12 from '../../../assets/WallLandscape-12.webp'
-// import WallLandscape13 from '../../../assets/WallLandscape-13.webp'
-import WallLandscape14 from '../../../assets/WallLandscape-14.webp'
-import WallLandscape15 from '../../../assets/WallLandscape-15.webp'
-// import WallLandscape16 from '../../../assets/WallLandscape-16.webp'
-// import WallLandscape17 from '../../../assets/WallLandscape-17.webp'
-// import WallLandscape18 from '../../../assets/WallLandscape-18.webp'
+import WallPortrait7 from '../../../assets/optimized/WallPortrait-7.webp'
+import WallPortrait8 from '../../../assets/optimized/WallPortrait-8.webp'
+import WallPortrait9 from '../../../assets/optimized/WallPortrait-9.webp'
+import {
+    WallLandscape1, WallLandscape2, WallLandscape3,
+    WallLandscape9, WallLandscape14, WallLandscape15
+} from '../../../utils/wallImages'
 import imagePreloader from '../../../utils/imagePreloader'
 
 const Hero5 = () => {
@@ -45,15 +31,27 @@ const Hero5 = () => {
     const [portraitIndex, setPortraitIndex] = useState(0);
     const [landscapeIndex, setLandscapeIndex] = useState(0);
     const [imagesReady, setImagesReady] = useState(false);
+    const sectionRef = useRef(null);
 
-    // Preload images when component mounts (in background)
+    // Load the gallery only when the visitor gets close to it
     useEffect(() => {
         const preloadImages = async () => {
-            // Preload all images in background
-            await imagePreloader.preloadImages([...portraitImages, ...landscapeImages]);
+            // The portrait column is hidden below the lg breakpoint
+            const showsPortraits = window.matchMedia('(min-width: 1024px)').matches;
+            await imagePreloader.preloadImages(
+                showsPortraits ? [...landscapeImages, ...portraitImages] : landscapeImages
+            );
             setImagesReady(true);
         };
-        preloadImages();
+
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+            preloadImages();
+        }, { rootMargin: '1500px 0px' });
+        observer.observe(sectionRef.current);
+
+        return () => observer.disconnect();
     }, []);
 
     useEffect(() => {
@@ -74,7 +72,7 @@ const Hero5 = () => {
     }, [imagesReady]);
 
     return (
-        <div className="p-5 text-center mt-6" id="hero5">
+        <div ref={sectionRef} className="p-5 text-center mt-6" id="hero5">
             {/* Title */}
             <img src={GoatWallText} alt="Goat Wall" loading="lazy" className="mx-auto mb-8" />
 
@@ -86,7 +84,7 @@ const Hero5 = () => {
                             key={i}
                             src={img}
                             alt={`landscape ${i + 1}`}
-                            loading="eager"
+                            loading="lazy"
                             className={`absolute top-0 left-0 w-full h-full object-cover rounded-2xl transition-opacity duration-[2000ms] ease-in-out ${i === landscapeIndex ? "opacity-100" : "opacity-0 pointer-events-none"}`}
                             style={{
                                 willChange: i === landscapeIndex || i === (landscapeIndex + 1) % landscapeImages.length || i === (landscapeIndex - 1 + landscapeImages.length) % landscapeImages.length ? "opacity" : "auto"
@@ -102,7 +100,7 @@ const Hero5 = () => {
                             key={i}
                             src={img}
                             alt={`portrait ${i + 1}`}
-                            loading="eager"
+                            loading="lazy"
                             className={`absolute top-0 left-0 w-full h-full object-cover rounded-2xl transition-opacity duration-[2000ms] ease-in-out ${i === portraitIndex ? "opacity-100" : "opacity-0 pointer-events-none"}`}
                             style={{
                                 willChange: i === portraitIndex || i === (portraitIndex + 1) % portraitImages.length || i === (portraitIndex - 1 + portraitImages.length) % portraitImages.length ? "opacity" : "auto"

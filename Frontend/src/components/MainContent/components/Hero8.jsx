@@ -1,7 +1,7 @@
 import React from 'react';
 import Text from '../../../assets/LetsPlayTogether.svg';
-import FooterBg from '../../../assets/FooterBg.svg';
-import RightFooterImg from '../../../assets/RightFooterImg.png';
+import FooterBg from '../../../assets/optimized/FooterBg.svg';
+import RightFooterImg from '../../../assets/optimized/RightFooterImg.webp';
 import companyLog from '../../../assets/Logo.svg';
 
 const getURLs = (platform) => {
