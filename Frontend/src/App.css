@@ -4,3 +4,27 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
+
+/* Loading screen message. !important overrides the inline styles set by notific.js */
+#NotificLoadingWrap > #NotificLoadingMessage {
+    margin-top: 16px;
+    padding-left: calc(10px + 0.35em); /* balances the trailing letter-spacing */
+    font-family: 'Poppins', sans-serif !important;
+    font-size: clamp(14px, 1.4vw, 18px) !important;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    animation: loader-message-glow 2s ease-in-out infinite;
+}
+
+@keyframes loader-message-glow {
+    0%, 100% {
+        opacity: 0.65;
+        text-shadow: 0 0 0 transparent;
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 18px var(--goat-red);
+    }
+}

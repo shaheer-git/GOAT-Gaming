@@ -25,7 +25,7 @@ const Hero1 = () => {
 
     useEffect(() => {
         // Show loading notification
-        showLoader("Loading images...");
+        showLoader("Entering the Arena");
 
         const preloadAllImages = async () => {
             try {
